@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4 mb-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0">Nova Ordem de Serviço</h2>
+        </div>
+        <div class="card-body">
+            <form action="{{ url_for('nova_os') }}" method="post" enctype="multipart/form-data">
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Cliente *</label>
+                        <input class="form-control" name="cliente" required placeholder="Nome do Cliente">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Endereço</label>
+                        <input class="form-control" name="endereco" placeholder="Local da instalação">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Descrição do problema *</label>
+                    <textarea class="form-control" name="descricao" rows="3" required placeholder="Relato do cliente ou problema identificado"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Solução executada</label>
+                    <textarea class="form-control" name="solucao" rows="3" placeholder="O que foi feito tecnicamente"></textarea>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Técnico Responsável</label>
+                        <input class="form-control" name="tecnico" placeholder="Seu nome">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Data de execução</label>
+                        <input type="date" class="form-control" name="data_exec">
+                    </div>
+                </div>
+
+                <div class="row border p-3 bg-light rounded mb-4">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label text-primary"><strong>📷 Fotos - Antes </strong></label>
+                        <input class="form-control" type="file" name="before_photos" multiple accept="image/*">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label text-success"><strong>📸 Fotos - Depois </strong></label>
+                        <input class="form-control" type="file" name="after_photos" multiple accept="image/*">
+                    </div>
+                </div>
+
+                <hr>
+                <h4 class="mb-3 text-secondary">🧾 Checklist de Levantamento de Projeto – Segurança Eletrônica</h4>
+
+                <div class="accordion mb-4" id="checklistAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading1">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                                🏢 1. Dados do Cliente
+                            </button>
+                        </h2>
+                        <div id="collapse1" class="accordion-collapse collapse show" data-bs-parent="#checklistAccordion">
+                            <div class="accordion-body">
+                                <label>Responsável técnico/local</label>
+                                <input class="form-control mb-2" name="responsavel_tecnico">
+
+                                <label>Telefone/WhatsApp</label>
+                                <input class="form-control mb-2" name="telefone">
+
+                                <label class="d-block mb-1">Tipo de ambiente:</label>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" name="ambiente" value="Comercial"> Comercial
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" name="ambiente" value="Residencial"> Residencial
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" name="ambiente" value="Industrial"> Industrial
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading2">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                                🎥 2. Sistema de CFTV
+                            </button>
+                        </h2>
+                        <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#checklistAccordion">
+                            <div class="accordion-body">
+                                <label>Quantidade total de câmeras utilizadas</label>
+                                <input type="number" class="form-control mb-2" name="qtd_cameras">
+
+                                <label>Quantidade de cabo utilizado (m)</label>
+                                <input type="number" class="form-control mb-2" name="altura_instalacao">
+
+                                <label>Iluminação noturna adequada?</label>
+                                <select class="form-select mb-2" name="iluminacao_noite">
+                                    <option>Sim</option>
+                                    <option>Não</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading3">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                                🚪 3. Material utilizado
+                            </button>
+                        </h2>
+                        <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#checklistAccordion">
+                            <div class="accordion-body">
+                                <label>Material:</label><br>
+                                <input type="checkbox" name="Camera ip" value="Camera ip "> Camera
+                                <input type="checkbox" name="camera analogica" value="camera analogica" class="ms-2"> camera analogica
+                                <input type="checkbox" name="P4" value="P4" class="ms-2"> P4
+                                <input type="checkbox" name="NVD" value="NVD" class="ms-2"> NVD
+                                <input type="checkbox" name="DVR" value="DVR" class="ms-2"> DVR
+                                <input type="checkbox" name="RJ45" value="RJ45" class="ms-2"> RJ45
+                                <input type="checkbox" name="HD" value="HD" class="ms-2"> HD
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <input type="hidden" name="checklist" value="Checklist preenchido no formulário">
+
+                <div class="d-grid gap-2">
+                    <button class="btn btn-primary btn-lg" type="submit">Salvar OS + Fotos na Nuvem</button>
+                    <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

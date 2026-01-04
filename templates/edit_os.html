@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Editar OS #{{ os.id }}</h2>
+  <form method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+      <label class="form-label">Cliente *</label>
+      <input class="form-control" name="cliente" required value="{{ os.cliente }}">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Endereço</label>
+      <input class="form-control" name="endereco" value="{{ os.endereco }}">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Descrição do problema *</label>
+      <textarea class="form-control" name="descricao" rows="3" required>{{ os.descricao_problema }}</textarea>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Solução executada</label>
+      <textarea class="form-control" name="solucao" rows="3">{{ os.solucao_executada }}</textarea>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Técnico</label>
+      <input class="form-control" name="tecnico" value="{{ os.tecnico }}">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Data de execução</label>
+      <input type="date" class="form-control" name="data_exec" value="{{ os.data_execucao }}">
+    </div>
+
+    <h5>Imagens existentes</h5>
+    <div class="row mb-3">
+      {% for img in imagens %}
+        <div class="col-md-3 mb-2">
+          <div class="card">
+            <img src="{{ img.arquivo_url }}" class="card-img-top">
+            <div class="card-body">
+              <form method="post" action="{{ url_for('delete_image', image_id=img.id) }}" onsubmit="return confirm('Remover imagem?');">
+                <button class="btn btn-sm btn-danger">Remover</button>
+              </form>
+              <p class="mt-2 mb-0">{{ img.tipo }}</p>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Adicionar fotos - Antes</label>
+      <input class="form-control" type="file" name="before_photos" multiple>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Adicionar fotos - Depois</label>
+      <input class="form-control" type="file" name="after_photos" multiple>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Salvar</button>
+    <a class="btn btn-secondary" href="{{ url_for('view_os', os_id=os.id) }}">Cancelar</a>
+  </form>
+{% endblock %}

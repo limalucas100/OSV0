@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h2 class="mb-0">Ordem de Serviço #{{ os.id }}</h2>
+            <a href="{{ url_for('index') }}" class="btn btn-light btn-sm">Voltar para Lista</a>
+        </div>
+        <div class="card-body">
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <h5 class="text-muted">Informações do Cliente</h5>
+                    <p><strong>Nome:</strong> {{ os.cliente }}</p>
+                    <p><strong>Endereço:</strong> {{ os.endereco }}</p>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="text-muted">Informações Técnicas</h5>
+                    <p><strong>Técnico Responsável:</strong> {{ os.tecnico }}</p>
+                    <p><strong>Data de Execução:</strong> {{ os.data_exec }}</p>
+                    <p><strong>Criada em:</strong> {{ os.criado_em.strftime('%d/%m/%Y %H:%M') if os.criado_em else 'N/A' }}</p>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h5 class="text-warning">Descrição do Problema:</h5>
+                    <div class="p-3 border rounded bg-light">
+                        {{ os.descricao }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h5 class="text-success">Solução Realizada:</h5>
+                    <div class="p-3 border rounded bg-light">
+                        {{ os.solucao if os.solucao else "Nenhuma solução registrada." }}
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+
+            <h5 class="mb-3">Galeria de Fotos Do Projeto </h5>
+            <div class="row">
+    <div class="col-md-6 border-end">
+        <h6 class="text-secondary">Antes da Execução:</h6>
+        <div class="row">
+            {% for foto in before_list %}
+            <div class="col-6 col-md-4 mb-4 text-center">
+                <div class="card h-100 shadow-sm">
+                    <a href="{{ foto }}" target="_blank">
+                        <img src="{{ foto }}" class="card-img-top" style="height: 120px; object-fit: cover;">
+                    </a>
+                    <div class="card-body p-2">
+                        <a href="{{ foto }}" download="antes_{{ os.id }}_{{ loop.index }}.jpg" class="btn btn-sm btn-outline-primary w-100">
+                            📥 Baixar
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="col-12"><p class="text-muted">Nenhuma foto.</p></div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <h6 class="text-secondary">Depois da Execução:</h6>
+        <div class="row">
+            {% for foto in after_list %}
+            <div class="col-6 col-md-4 mb-4 text-center">
+                <div class="card h-100 shadow-sm">
+                    <a href="{{ foto }}" target="_blank">
+                        <img src="{{ foto }}" class="card-img-top" style="height: 120px; object-fit: cover;">
+                    </a>
+                    <div class="card-body p-2">
+                        <a href="{{ foto }}" download="depois_{{ os.id }}_{{ loop.index }}.jpg" class="btn btn-sm btn-outline-success w-100">
+                            📥 Baixar
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="col-12"><p class="text-muted">Nenhuma foto.</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+            <hr>
+            
+            <div class="row">
+                <div class="col-12">
+                   <h5>Checklist:</h5>
+             <div class="p-3 border rounded bg-white" style="white-space: pre-wrap;">
+              {{ os.checklist if os.checklist else "Nenhum checklist preenchido." }}
+               </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="card-footer text-end">
+            {% if current_user.role == 'admin' %}
+                 <button class="btn btn-warning" onclick="alert('Função de edição em breve!')">Editar OS</button>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
